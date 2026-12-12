@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootContextUser;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
@@ -16,7 +17,9 @@ import java.util.Set;
  * allow the broken block at its position (see MiningSettings.isAllowed). Our block loot tables use it,
  * so a block whose setting is off drops nothing, no matter who or what broke it.
  */
-public final class MiningAllowedCondition implements LootItemCondition {
+public final class MiningAllowedCondition implements LootItemCondition, LootContextUser {
+	private static final Set<ContextKey<?>> REQUIRED_PARAMS = Set.of(LootContextParams.BLOCK_STATE, LootContextParams.ORIGIN);
+
 	public static final MiningAllowedCondition INSTANCE = new MiningAllowedCondition();
 	public static final MapCodec<MiningAllowedCondition> MAP_CODEC = MapCodec.unit(INSTANCE);
 
@@ -29,8 +32,17 @@ public final class MiningAllowedCondition implements LootItemCondition {
 	}
 
 	@Override
-	public Set<ContextKey<?>> getReferencedContextParams() {
-		return Set.of(LootContextParams.BLOCK_STATE, LootContextParams.ORIGIN);
+	public Set<ContextKey<?>> getRequiredParams() {
+		return REQUIRED_PARAMS;
+	}
+
+	/**
+	 * Can never pass in a loot table that does not provide the block state and position;
+	 * otherwise the answer depends on the world's settings, so it is not constant (null).
+	 */
+	@Override
+	public Boolean constantValue(ConstantConditionEvaluationContext context) {
+		return context.contextKeySet().allowed().containsAll(REQUIRED_PARAMS) ? null : false;
 	}
 
 	@Override

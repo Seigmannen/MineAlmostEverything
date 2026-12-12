@@ -1,6 +1,6 @@
 # Mine (Almost) Everything
 
-A Fabric mod for Minecraft 26.3 that lets you mine blocks you normally can't get:
+A Fabric mod for Minecraft 26.4 that lets you mine blocks you normally can't get:
 unbreakable blocks with a netherite pickaxe, budding amethyst and spawners with Silk Touch,
 and cobwebs with a Silk Touch pickaxe.
 
@@ -188,16 +188,16 @@ Give each new block a loot table too, or it will drop nothing.
 
 | Software | Version |
 | --- | --- |
-| Minecraft (Java Edition) | 26.3 |
-| Fabric Loader | 0.19.5 or newer |
-| Fabric API | for 26.3 (built with 0.162.0+26.3) |
+| Minecraft (Java Edition) | 26.4 |
+| Fabric Loader | 0.20.1 or newer |
+| Fabric API | for 26.4 (built with 0.169.3+26.4) |
 | Java | 25 or newer |
 
 ## Installation
 
-1. Install the [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.3.
-2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3.
-3. Put the Fabric API jar and the Mine (Almost) Everything jar (`mineeverything-1.4.0.jar`) in your `mods` folder.
+1. Install the [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.4.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4.
+3. Put the Fabric API jar and the Mine (Almost) Everything jar (`mineeverything-1.4.0+26.4.jar`) in your `mods` folder.
    - Windows: `%appdata%\.minecraft\mods`
 4. Start Minecraft with the Fabric profile.
 
@@ -210,7 +210,7 @@ The client and server have to agree on how fast these blocks break.
 ./gradlew build
 ```
 
-The mod jar ends up in `build/libs/mineeverything-1.4.0.jar`
+The mod jar ends up in `build/libs/mineeverything-1.4.0+26.4.jar`
 (the file ending in `-sources.jar` contains only the source code).
 
 To test in a development game, run `./gradlew runClient`.
